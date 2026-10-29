@@ -16,15 +16,23 @@
     <style id="dynamic-columns-style"></style>
 
     <style>
-        :root { 
-            --bg: #f8fafc; --text: #1e293b; --text-light: #64748b; --primary: #2563eb; 
-            --white: #ffffff; --border: #e2e8f0; --success: #10b981; --warning: #f59e0b; 
-            --danger: #ef4444; --row-even: #f8fafc; --row-hover: #f0fdf4; --input-bg: #ffffff; 
+        /* Tokens base sincronizados com css/dashboard.css (fonte única de verdade).
+           Mantidos aqui para o primeiro paint, antes do CSS externo carregar. */
+        :root {
+            --bg: #f3f6fb; --text: #172033; --text-strong: #101828;
+            --text-light: #5b6879; --text-faint: #8794a8; --primary: #3157d5;
+            --white: #ffffff; --surface: #ffffff; --surface-muted: #f8fafc;
+            --border: #e2e8f0; --success: #12966f; --warning: #d97706;
+            --danger: #dc3b4b; --row-even: #f9fbfd; --row-hover: #f0f5ff; --input-bg: #ffffff;
         }
 
         [data-theme="dark"] {
-            --bg: #0f172a; --text: #f8fafc; --text-light: #94a3b8; --white: #1e293b; 
-            --border: #334155; --row-even: #0f172a; --row-hover: #334155; --input-bg: #0f172a; 
+            color-scheme: dark;
+            --bg: #0b1220; --text: #e6edf7; --text-strong: #f8fafc;
+            --text-light: #9aa9bf; --text-faint: #7f8ea6; --primary: #7b98ff;
+            --white: #111b2e; --surface: #111b2e; --surface-muted: #0d1728;
+            --border: #26354d; --success: #49c89b; --warning: #f0b24e;
+            --danger: #ff7180; --row-even: #0f192b; --row-hover: #172640; --input-bg: #0c1627;
         }
         
         body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 0; overflow-x: hidden; transition: background-color 0.3s, color 0.3s; }

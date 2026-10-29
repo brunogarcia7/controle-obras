@@ -9,8 +9,8 @@
     --bg-elevated: #f8faff;
     --text: #172033;
     --text-strong: #101828;
-    --text-light: #667085;
-    --text-faint: #98a2b3;
+    --text-light: #5b6879;
+    --text-faint: #717d90;
     --primary: #3157d5;
     --primary-hover: #2949b8;
     --primary-soft: #edf2ff;
@@ -49,6 +49,7 @@
     --sidebar-collapsed-width: 88px;
     --content-max: 1900px;
     --transition: 180ms cubic-bezier(.2, .8, .2, 1);
+    --focus-ring: rgba(49, 87, 213, 0.38);
 }
 
 [data-theme="dark"] {
@@ -89,6 +90,7 @@
     --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.22);
     --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.30);
     --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.48);
+    --focus-ring: rgba(123, 152, 255, 0.55);
 }
 
 * {
@@ -135,7 +137,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-    outline: 3px solid rgba(49, 87, 213, 0.24);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -2357,4 +2359,40 @@ button.kpi-card {
     color: var(--text-light) !important;
     font-size: 0.76rem !important;
     line-height: 1.55;
+}
+
+/* ---------- Preferências de acessibilidade do sistema ----------
+   Atendem às diretrizes da Apple (HIG): movimento e transparência
+   precisam ter uma alternativa. Nenhum comportamento funcional muda. */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .kpi-card:hover,
+    .menu-item:hover:not(.active),
+    .btn-novo:hover,
+    .btn-print:hover,
+    .btn-excel:hover,
+    .btn-colunas:hover {
+        transform: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .top-controls,
+    .modal-overlay,
+    .sidebar-backdrop {
+        backdrop-filter: none !important;
+    }
+
+    .top-controls {
+        background: var(--surface) !important;
+    }
 }

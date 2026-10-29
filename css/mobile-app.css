@@ -29,6 +29,61 @@
     --icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M12 18v-6m-3 3 3-3 3 3'/%3E%3C/svg%3E");
     --icon-send: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 2-7 20-4-9-9-4z'/%3E%3Cpath d='M22 2 11 13'/%3E%3C/svg%3E");
     --icon-sparkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3-1.2 3.2L7.5 7.5l3.3 1.3L12 12l1.2-3.2 3.3-1.3-3.3-1.3zM5 14l-.8 2.2L2 17l2.2.8L5 20l.8-2.2L8 17l-2.2-.8zM18 13l-1 2.7-2.7 1 2.7 1L18 20l1-2.3 2.7-1-2.7-1z'/%3E%3C/svg%3E");
+    --focus-ring: rgba(49, 87, 213, 0.38);
+}
+
+/* ---------- Tema escuro ----------
+   Aplicado de duas formas, sem alterar o JavaScript:
+   1. data-theme="dark" no <html> (herdado da preferência salva no painel).
+   2. prefers-color-scheme do sistema, quando o usuário não escolheu um tema. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --mobile-bg: #0b1220;
+    --mobile-surface: #111b2e;
+    --mobile-surface-soft: #0d1728;
+    --mobile-text: #e6edf7;
+    --mobile-text-strong: #f8fafc;
+    --mobile-muted: #9aa9bf;
+    --mobile-faint: #7f8ea6;
+    --mobile-primary: #7b98ff;
+    --mobile-primary-hover: #97adff;
+    --mobile-primary-soft: rgba(82, 112, 220, 0.18);
+    --mobile-primary-border: rgba(123, 152, 255, 0.34);
+    --mobile-success: #49c89b;
+    --mobile-success-soft: rgba(18, 150, 111, 0.16);
+    --mobile-warning: #f0b24e;
+    --mobile-danger: #ff7180;
+    --mobile-border: #26354d;
+    --mobile-border-strong: #33445f;
+    --mobile-shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.30);
+    --mobile-shadow-md: 0 18px 48px rgba(0, 0, 0, 0.42);
+    --focus-ring: rgba(123, 152, 255, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --mobile-bg: #0b1220;
+        --mobile-surface: #111b2e;
+        --mobile-surface-soft: #0d1728;
+        --mobile-text: #e6edf7;
+        --mobile-text-strong: #f8fafc;
+        --mobile-muted: #9aa9bf;
+        --mobile-faint: #7f8ea6;
+        --mobile-primary: #7b98ff;
+        --mobile-primary-hover: #97adff;
+        --mobile-primary-soft: rgba(82, 112, 220, 0.18);
+        --mobile-primary-border: rgba(123, 152, 255, 0.34);
+        --mobile-success: #49c89b;
+        --mobile-success-soft: rgba(18, 150, 111, 0.16);
+        --mobile-warning: #f0b24e;
+        --mobile-danger: #ff7180;
+        --mobile-border: #26354d;
+        --mobile-border-strong: #33445f;
+        --mobile-shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.30);
+        --mobile-shadow-md: 0 18px 48px rgba(0, 0, 0, 0.42);
+        --focus-ring: rgba(123, 152, 255, 0.55);
+    }
 }
 
 * {
@@ -49,7 +104,7 @@ body.mobile-app {
     background:
         radial-gradient(circle at 82% -4%, rgba(49, 87, 213, 0.18), transparent 22rem),
         radial-gradient(circle at -12% 30%, rgba(18, 150, 111, 0.09), transparent 18rem),
-        linear-gradient(180deg, #f8faff 0%, var(--mobile-bg) 38%, #edf1f8 100%);
+        linear-gradient(180deg, var(--mobile-surface-soft) 0%, var(--mobile-bg) 42%);
     font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     letter-spacing: -0.008em;
@@ -65,7 +120,7 @@ select {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-    outline: 3px solid rgba(49, 87, 213, 0.22);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -224,7 +279,7 @@ select:focus-visible {
     padding: 14px;
     border: 1px dashed var(--mobile-primary-border);
     border-radius: 16px;
-    background: linear-gradient(145deg, var(--mobile-primary-soft), #f8faff 72%);
+    background: linear-gradient(145deg, var(--mobile-primary-soft), var(--mobile-surface-soft) 72%);
 }
 
 .upload-actions {
@@ -272,7 +327,7 @@ select:focus-visible {
 
 .btn-camera:hover {
     border-color: var(--mobile-primary) !important;
-    background: #f7f9ff !important;
+    background: var(--mobile-primary-soft) !important;
     box-shadow: var(--mobile-shadow-sm);
     transform: translateY(-1px);
 }
@@ -286,7 +341,7 @@ select:focus-visible {
 
 .btn-arquivo:hover {
     border-color: var(--mobile-success) !important;
-    background: #f7fdfa !important;
+    background: var(--mobile-success-soft) !important;
     box-shadow: var(--mobile-shadow-sm);
     transform: translateY(-1px);
 }
@@ -424,7 +479,7 @@ select:focus-visible {
     z-index: 5;
     padding: 15px 22px max(18px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--mobile-border);
-    background: rgba(255, 255, 255, 0.93);
+    background: color-mix(in srgb, var(--mobile-surface) 92%, transparent);
     backdrop-filter: blur(14px) saturate(120%);
 }
 
@@ -665,9 +720,9 @@ select:focus-visible {
 }
 
 .items-warning {
-    color: #854d0e;
-    background: #fffbeb;
-    border-color: #fde68a;
+    color: var(--mobile-warning);
+    background: color-mix(in srgb, var(--mobile-warning) 12%, var(--mobile-surface));
+    border-color: color-mix(in srgb, var(--mobile-warning) 38%, transparent);
 }
 
 .items-warning[hidden] { display: none; }

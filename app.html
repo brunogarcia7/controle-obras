@@ -13,34 +13,31 @@
     <script src="js/config.js?v=7.0.0-ocr-recuperacao.1"></script>
     <script src="js/storage.js?v=7.0.0-ocr-recuperacao.1"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script>
+        /* Aplica o tema (claro/escuro) antes do primeiro paint, sem adicionar
+           controles ou persistência novos: reutiliza a preferência salva no
+           painel (chaves controle_tema / tema) e, na ausência dela, segue a
+           preferência do sistema operacional. Não altera nenhuma lógica de dados. */
+        (function () {
+            try {
+                var tema = localStorage.getItem('controle_tema') || localStorage.getItem('tema');
+                if (!tema) {
+                    tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', tema === 'dark' ? 'dark' : 'light');
+            } catch (e) { /* localStorage indisponível: usa o padrão claro */ }
+        })();
+    </script>
     <style>
-        :root { --primary: #2563eb; --bg: #f8fafc; --white: #fff; --text: #1e293b; --border: #e2e8f0; --success: #10b981; --danger: #ef4444; --warning: #f59e0b; }
-        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); margin: 0; padding: 20px; color: var(--text); }
-        .app-container { max-width: 600px; margin: 0 auto; }
-        .header { text-align: center; margin-bottom: 25px; }
-        .header h1 { margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--primary); }
-        .card { background: var(--white); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #475569; }
-        .form-group input, .form-group select { width: 100%; height: 45px; border-radius: 8px; border: 1px solid var(--border); padding: 0 15px; font-size: 1rem; background: var(--bg); outline: none; }
-        .form-group input:focus { border-color: var(--primary); }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .btn-camera, .btn-arquivo { height: 50px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; width: 100%; font-size: 0.95rem; transition: 0.2s; }
-        .btn-camera { background: rgba(37,99,235,0.05); color: var(--primary); border: 2px dashed var(--primary); }
-        .btn-camera:hover { background: rgba(37,99,235,0.10); }
-        .btn-arquivo { background: rgba(16,185,129,0.05); color: var(--success); border: 2px dashed var(--success); }
-        .btn-arquivo:hover { background: rgba(16,185,129,0.10); }
-        .btn-camera:disabled, .btn-arquivo:disabled { opacity: 0.55; cursor: not-allowed; }
-        .btn-salvar { background: var(--primary); color: var(--white); border: none; height: 50px; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: 800; margin-top: 20px; cursor: pointer; transition: 0.2s; }
-        .btn-salvar:active { background: #1d4ed8; transform: scale(0.98); }
-        .btn-salvar:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
-        #loader-salvar { display: none; text-align: center; font-weight: bold; margin-top: 15px; color: var(--primary); }
-        #loader-ia { display: none; text-align: center; font-size: 0.85rem; font-weight: bold; margin-top: 10px; color: #6366f1; padding: 10px; border-radius: 8px; }
-        #foto-status { font-size: 0.8rem; text-align: center; display: none; margin-top: 10px; font-weight: bold; word-break: break-word; }
-        #versao-app { text-align: center; font-size: 0.7rem; color: #94a3b8; margin-top: 20px; display: block; }
+        /* Estilos base mínimos para o primeiro paint. O visual completo e
+           responsivo vive em css/mobile-app.css (carregado logo abaixo). */
+        * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { margin: 0; }
+        #loader-salvar,
+        #loader-ia,
+        #foto-status { display: none; }
     </style>
-    <link rel="stylesheet" href="./css/mobile-app.css?v=7.0.0-ocr-recuperacao.1">
+    <link rel="stylesheet" href="./css/mobile-app.css?v=7.1.0-redesign.1">
 </head>
 <body class="mobile-app">
 <main class="app-container">
