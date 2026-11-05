@@ -431,6 +431,7 @@
                                 <th class="col-obra" onclick="App.ordenarColuna('obra')">Obra / Fornecedor <span id="sort-hist-obra" class="sort-icon"></span></th>
                                 <th class="col-equip" onclick="App.ordenarColuna('equipamento')">Equipamento <span id="sort-hist-equip" class="sort-icon"></span></th>
                                 <th class="col-periodo" onclick="App.ordenarColuna('data_fim')">Data Base <span id="sort-hist-data" class="sort-icon"></span></th>
+                                <th class="col-periodo" onclick="App.ordenarColuna('data_devolucao')">Data Devolução <span id="sort-hist-devol" class="sort-icon"></span></th>
                                 <th class="col-contrato" onclick="App.ordenarColuna('contrato')">Nº Contrato <span id="sort-hist-contrato" class="sort-icon"></span></th>
                                 <th class="col-valor" onclick="App.ordenarColuna('valor')">Valores <span id="sort-hist-valor" class="sort-icon"></span></th>
                                 <th class="col-anexo">Comprovante</th>
@@ -499,6 +500,25 @@
             <div style="display: flex; gap: 10px; justify-content: center;">
                 <button class="btn-cancel-edit" onclick="Utils.fecharConfirm()">Cancelar</button>
                 <button class="btn-save-edit" id="btn-confirm-action" style="flex:1; background: var(--primary);">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-devolver" style="z-index: 9999;">
+        <div class="modal-box" style="max-width: 400px;">
+            <div style="font-size: 3rem; text-align:center; margin-bottom: 10px;">↩️</div>
+            <h3 class="modal-title" style="text-align:center;">Devolver equipamento</h3>
+            <div class="form-edit">
+                <input type="hidden" id="devolver-id">
+                <p id="devolver-nome" style="text-align:center; margin: 4px 0 16px; color: var(--text-light);"></p>
+                <div class="form-group">
+                    <label>Data da devolução</label>
+                    <input type="date" id="devolver-data">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel-edit" onclick="UI.fecharModal('modal-devolver')">Cancelar</button>
+                <button class="btn-save-edit" onclick="Equipamentos.confirmarDevolucao()">Confirmar devolução</button>
             </div>
         </div>
     </div>

@@ -621,6 +621,14 @@
                         ? `<span class="sub-txt" style="color:var(--primary);font-weight:600;">Vence: ${Utils.formatarData(item.data_fim)}</span>`
                         : '';
 
+                    const colunaDevolucao = status === 'inativo'
+                        ? `<td class="col-periodo"><div class="group-info"><span class="main-txt">${
+                            item.data_devolucao
+                                ? Utils.formatarData(item.data_devolucao)
+                                : '--'
+                        }</span></div></td>`
+                        : '';
+
                     const linha = `
                         <tr>
                             <td class="col-obra">
@@ -642,6 +650,7 @@
                                     ${periodoSecundario}
                                 </div>
                             </td>
+                            ${colunaDevolucao}
                             <td class="col-contrato">
                                 <div class="group-info"><span class="main-txt">${contratoVisivel}</span></div>
                             </td>

@@ -44,7 +44,7 @@ const CONFIG = Object.freeze({
     STORAGE_IMAGE_QUALITY: 0.80,
 
     // Colunas realmente usadas no painel. Evita baixar campos desnecessarios.
-    CAMPOS_LOCACOES: "id,obra,fornecedor,equipamento,quantidade,valor,status,data_inicio,data_fim,unidade,contrato,anexo,valor_indenizacao",
+    CAMPOS_LOCACOES: "id,obra,fornecedor,equipamento,quantidade,valor,status,data_inicio,data_fim,unidade,contrato,anexo,valor_indenizacao,data_devolucao",
 
     // ==========================
     // SISTEMA

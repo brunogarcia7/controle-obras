@@ -278,14 +278,18 @@ const Equipamentos = {
         }
     },
 
-    async atualizarStatus(id, status, mensagemLoader, mensagemSucesso, acaoLog, equipNome) {
+    async atualizarStatus(id, status, mensagemLoader, mensagemSucesso, acaoLog, equipNome, camposExtras = {}) {
         Utils.showLoader(mensagemLoader);
         try {
-            const { error } = await DB.client.from('locacoes').update({ status }).eq('id', id);
+            const objUpdate = { status, ...camposExtras };
+            const { error } = await DB.client.from('locacoes').update(objUpdate).eq('id', id);
             if (error) throw error;
 
             const idx = State.dadosGlobais.findIndex(item => String(item.id) === String(id));
-            if (idx > -1) State.dadosGlobais[idx].status = status;
+            if (idx > -1) {
+                State.dadosGlobais[idx].status = status;
+                Object.assign(State.dadosGlobais[idx], camposExtras);
+            }
             Utils.registrarLog(acaoLog, equipNome);
             Utils.showToast(mensagemSucesso, 'success');
             App.aplicarFiltrosELocalSort();
@@ -298,15 +302,60 @@ const Equipamentos = {
     },
 
     devolverItem(id, equipNome) {
-        Utils.showConfirm('Devolver Equipamento', 'Deseja marcar este item como devolvido?', () =>
-            Equipamentos.atualizarStatus(
-                id,
-                'inativo',
-                'Devolvendo...',
-                'Devolvido!',
-                'Devolução',
-                `Moveu para devolvidos: ${equipNome}`
-            ), false);
+        const campoId = document.getElementById('devolver-id');
+        const campoNome = document.getElementById('devolver-nome');
+        const campoData = document.getElementById('devolver-data');
+
+        if (!campoId || !campoData) {
+            // Fallback caso o modal nao exista: devolve com a data de hoje.
+            Utils.showConfirm('Devolver Equipamento', 'Deseja marcar este item como devolvido?', () =>
+                Equipamentos.atualizarStatus(
+                    id,
+                    'inativo',
+                    'Devolvendo...',
+                    'Devolvido!',
+                    'Devolução',
+                    `Moveu para devolvidos: ${equipNome}`,
+                    { data_devolucao: Equipamentos.formatarDataLocal() }
+                ), false);
+            return;
+        }
+
+        campoId.value = id;
+        if (campoNome) {
+            campoNome.textContent = equipNome
+                ? `Item: ${equipNome}`
+                : 'Informe a data em que o equipamento foi devolvido.';
+        }
+        campoData.value = Equipamentos.formatarDataLocal();
+        UI.abrirModal('modal-devolver');
+    },
+
+    confirmarDevolucao() {
+        const id = document.getElementById('devolver-id')?.value;
+        const dataDevolucao = document.getElementById('devolver-data')?.value;
+        const nome = document.getElementById('devolver-nome')?.textContent || '';
+
+        if (!id) {
+            Utils.showToast('Item inválido para devolução.', 'warning');
+            return;
+        }
+
+        if (!dataDevolucao) {
+            Utils.showToast('Informe a data da devolução.', 'warning');
+            return;
+        }
+
+        UI.fecharModal('modal-devolver');
+        Equipamentos.atualizarStatus(
+            id,
+            'inativo',
+            'Devolvendo...',
+            'Devolvido!',
+            'Devolução',
+            `Moveu para devolvidos (${dataDevolucao}): ${nome.replace(/^Item:\s*/, '')}`,
+            { data_devolucao: dataDevolucao }
+        );
     },
 
     excluirPermanenteItem(id, equipNome) {

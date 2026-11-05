@@ -37,6 +37,7 @@ const Exportacao = {
                     'Período/Unidade': item.unidade || '-',
                     'Data Locação/Compra': item.data_inicio ? Utils.formatarData(item.data_inicio) : '-',
                     'Data Vencimento': item.data_fim ? Utils.formatarData(item.data_fim) : '-',
+                    'Data Devolução': item.data_devolucao ? Utils.formatarData(item.data_devolucao) : '-',
                     'Valor Total (R$)': Number.parseFloat(item.valor) || 0,
                     'Indenização (R$)': Number.parseFloat(item.valor_indenizacao) || 0
                 }));
@@ -46,7 +47,7 @@ const Exportacao = {
                 XLSX.utils.book_append_sheet(workbook, worksheet, 'Equipamentos');
                 worksheet['!cols'] = [
                     { wch: 12 }, { wch: 25 }, { wch: 35 }, { wch: 40 }, { wch: 12 },
-                    { wch: 18 }, { wch: 15 }, { wch: 20 }, { wch: 20 }, { wch: 15 }, { wch: 15 }
+                    { wch: 18 }, { wch: 15 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 15 }, { wch: 15 }
                 ];
                 XLSX.writeFile(workbook, `Controle_Obras_${Exportacao.formatarDataArquivo()}.xlsx`);
                 Utils.registrarLog('Exportação', `Gerou Excel de ${dadosExcel.length} itens`);
