@@ -341,6 +341,20 @@
             return dias !== null && dias < 0;
         },
 
+        // Contrato ativo (nao proprio) que vence de hoje ate "maxDias" dias (inclusive).
+        // Nao considera contratos ja vencidos (dias negativos).
+        contratoVenceEmAte(item, maxDias) {
+            if (
+                String(item?.status || '').trim().toLowerCase() !== 'ativo' ||
+                Utils.ehPatrimonioProprio(item)
+            ) {
+                return false;
+            }
+
+            const dias = DateUtils.calcularDiasRestantes(item?.data_fim);
+            return dias !== null && dias >= 0 && dias <= maxDias;
+        },
+
         escapeStr(valor) {
             return String(valor ?? '')
                 .replaceAll('&', '&amp;')

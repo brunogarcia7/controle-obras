@@ -104,6 +104,7 @@ function ambiente({ dados = registros(), armazenamento = new Map() } = {}) {
     for (const id of [
         'filtroObra', 'filtroForn', 'filtroContrato', 'btn-limpar-filtros',
         'registro-contador', 'card-contratos-vencidos', 'atalho-vencidos',
+        'atalho-vence-3', 'atalho-vence-7',
         'legenda-card-vencidos', 'secao-metricas', 'painel-metricas',
         'btn-toggle-metricas', 'toggle-metricas-texto', 'body-alertas',
         'dash-card-vencidos', 'dash-card-vencer', 'badge-alertas',
@@ -182,14 +183,14 @@ test('filtro de vencidos combina com obra, fornecedor, busca e ordenação', () 
     a.elemento('filtroObra').value = 'Norte';
     a.elemento('filtroForn').value = 'Alfa';
     a.elemento('filtroContrato').value = 'betoneira';
-    a.App.alternarFiltroVencidos();
+    a.App.alternarFiltroVencimento('vencidos');
     assert.deepEqual(a.ids(), [1]);
     a.elemento('filtroContrato').value = 'andaime';
     a.App.aplicarFiltrosELocalSort();
     assert.deepEqual(a.ids(), []);
     assert.match(a.elemento('body-locacoes').innerHTML, /Nenhuma locação ativa encontrada/);
     assert.equal(a.elemento('registro-contador').textContent, '0 encontrados');
-    a.App.alternarFiltroVencidos();
+    a.App.alternarFiltroVencimento('vencidos');
     assert.equal(a.elemento('filtroObra').value, 'Norte');
     assert.equal(a.elemento('filtroForn').value, 'Alfa');
     assert.equal(a.elemento('filtroContrato').value, 'andaime');
@@ -198,17 +199,36 @@ test('filtro de vencidos combina com obra, fornecedor, busca e ordenação', () 
 
 test('Limpar filtros remove vencidos e restaura também os filtros existentes', () => {
     const a = ambiente();
-    a.App.alternarFiltroVencidos();
+    a.App.alternarFiltroVencimento('vencidos');
     a.elemento('filtroObra').value = 'Norte';
     a.elemento('filtroForn').value = 'Alfa';
     a.elemento('filtroContrato').value = 'Betoneira';
     a.App.limparFiltros();
-    assert.equal(a.State.filtroVencidos, false);
+    assert.equal(a.State.filtroVencimento, null);
     assert.equal(a.elemento('filtroObra').value, 'todas');
     assert.equal(a.elemento('filtroForn').value, 'todos');
     assert.equal(a.elemento('filtroContrato').value, '');
     assert.equal(a.ids().length, registros().length);
-    assert.equal(JSON.parse(a.armazenamento.get('controle_filtros')).vencidos, false);
+    assert.equal(JSON.parse(a.armazenamento.get('controle_filtros')).vencimento, null);
+});
+
+test('atalhos "Vencem em 3/7 dias" filtram pela janela e alternam exclusivamente', () => {
+    const a = ambiente();
+    a.App.bindEventos();
+    // Hoje fixo = 2026-10-19. id3 vence hoje (0d), id4 vence em 6d; id1/id2 ja vencidos.
+    a.elemento('atalho-vence-7').click();
+    assert.deepEqual(a.ids().sort((x, y) => x - y), [3, 4]);
+    assert.equal(a.elemento('atalho-vence-7').getAttribute('aria-pressed'), 'true');
+    // Trocar para 3 dias: so id3 (0d) entra; id4 (6d) sai.
+    a.elemento('atalho-vence-3').click();
+    assert.deepEqual(a.ids(), [3]);
+    assert.equal(a.elemento('atalho-vence-3').getAttribute('aria-pressed'), 'true');
+    assert.equal(a.elemento('atalho-vence-7').getAttribute('aria-pressed'), 'false');
+    // Clicar de novo no mesmo desliga o filtro.
+    a.elemento('atalho-vence-3').click();
+    assert.equal(a.State.filtroVencimento, null);
+    assert.equal(a.ids().length, registros().length);
+    assert.deepEqual(a.erros, []);
 });
 
 test('atalho Vencidos funciona com o painel recolhido e o vínculo não é duplicado', () => {
@@ -220,7 +240,7 @@ test('atalho Vencidos funciona com o painel recolhido e o vínculo não é dupli
     assert.equal(a.elemento('painel-metricas').inert, true);
     assert.deepEqual(a.ids(), [2, 1]);
     a.elemento('atalho-vencidos').click();
-    assert.equal(a.State.filtroVencidos, false);
+    assert.equal(a.State.filtroVencimento, null);
 });
 
 test('recolher e expandir sincroniza botão, acessibilidade e preferência', () => {
@@ -248,7 +268,7 @@ test('reabrir a página restaura o painel e o filtro com a busca anterior', () =
     a.elemento('filtroObra').value = 'Norte';
     a.elemento('filtroForn').value = 'Alfa';
     a.elemento('filtroContrato').value = 'betoneira';
-    a.App.alternarFiltroVencidos();
+    a.App.alternarFiltroVencimento('vencidos');
     a.UI.togglePainelMetricas();
     const b = ambiente({ armazenamento: a.armazenamento });
     b.App.carregarFiltrosSelect();
@@ -267,7 +287,7 @@ test('preferências antigas e JSON inválido continuam compatíveis', () => {
     for (const salvo of ['{"obra":"Norte","forn":"Alfa","texto":""}', '{inválido']) {
         const a = ambiente({ armazenamento: new Map([['controle_filtros', salvo]]) });
         assert.doesNotThrow(() => a.App.carregarFiltrosSelect());
-        assert.equal(a.State.filtroVencidos, false);
+        assert.equal(a.State.filtroVencimento, null);
     }
 });
 
@@ -288,7 +308,7 @@ test('indicador e alertas usam os mesmos vencidos da lista e se atualizam após 
     assert.deepEqual(Array.from(a.AlertasState.vencidos, (item) => item.id), [1, 2]);
     assert.equal(a.elemento('dash-card-vencidos').innerText, 2);
     assert.ok(a.AlertasState.aVencer.some((item) => item.id === 3));
-    a.App.alternarFiltroVencidos();
+    a.App.alternarFiltroVencimento('vencidos');
     a.State.dadosGlobais.find((item) => item.id === 1).data_fim = '2026-11-19';
     a.App.aplicarFiltrosELocalSort();
     await a.AlertService.updateAll(a.State.dadosGlobais);
@@ -300,7 +320,7 @@ test('indicador e alertas usam os mesmos vencidos da lista e se atualizam após 
 
 test('base sem vencidos mostra tabela vazia e mantém acesso ao botão de limpar', () => {
     const a = ambiente({ dados: [locacao(1, { data_fim: '2026-11-20' })] });
-    a.App.alternarFiltroVencidos();
+    a.App.alternarFiltroVencimento('vencidos');
     assert.deepEqual(a.ids(), []);
     assert.match(a.elemento('body-locacoes').innerHTML, /Nenhuma locação ativa encontrada/);
     assert.equal(a.elemento('btn-limpar-filtros').style.display, 'flex');

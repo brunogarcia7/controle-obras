@@ -101,8 +101,8 @@ const State = {
     // Dados após filtros
     dadosFiltrados: [],
 
-    // Filtro de contratos vencidos da lista principal
-    filtroVencidos: false,
+    // Filtro de vencimento da lista principal: null | "vencidos" | "3dias" | "7dias"
+    filtroVencimento: null,
 
     // Dados devolvidos
     dadosHistorico: [],

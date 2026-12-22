@@ -115,7 +115,10 @@
                 );
             }
 
-            State.filtroVencidos = filtrosSalvos?.vencidos === true;
+            const vencimentoSalvo = filtrosSalvos?.vencimento;
+            State.filtroVencimento = ['vencidos', '3dias', '7dias'].includes(vencimentoSalvo)
+                ? vencimentoSalvo
+                : null;
 
             if (!filtrosSalvos) {
                 return;
@@ -238,7 +241,9 @@
                         .trim()
                         .toLowerCase();
 
-                const fVencidos = State.filtroVencidos === true;
+                const fVencimento = ['vencidos', '3dias', '7dias'].includes(State.filtroVencimento)
+                    ? State.filtroVencimento
+                    : null;
 
                 localStorage.setItem(
                     'controle_filtros',
@@ -246,7 +251,7 @@
                         obra: fObra,
                         forn: fForn,
                         texto: fTexto,
-                        vencidos: fVencidos
+                        vencimento: fVencimento
                     })
                 );
 
@@ -300,14 +305,20 @@
                             fTexto === '' ||
                             textoAlvo.includes(fTexto);
 
-                        const matchStatus =
-                            !fVencidos || Utils.contratoEstaVencido(item);
+                        let matchVencimento = true;
+                        if (fVencimento === 'vencidos') {
+                            matchVencimento = Utils.contratoEstaVencido(item);
+                        } else if (fVencimento === '3dias') {
+                            matchVencimento = Utils.contratoVenceEmAte(item, 3);
+                        } else if (fVencimento === '7dias') {
+                            matchVencimento = Utils.contratoVenceEmAte(item, 7);
+                        }
 
                         return (
                             matchObra &&
                             matchForn &&
                             matchTexto &&
-                            matchStatus
+                            matchVencimento
                         );
                     });
 
@@ -321,7 +332,7 @@
                         fObra !== 'todas' ||
                         fForn !== 'todos' ||
                         fTexto !== '' ||
-                        fVencidos
+                        fVencimento
                             ? 'flex'
                             : 'none';
                 }
@@ -377,7 +388,7 @@
                 );
 
                 App.atualizarSetasOrdenacao();
-                UI.atualizarFiltroVencidos(fVencidos);
+                UI.atualizarFiltroVencimento(fVencimento);
                 UI.renderizarTabelas();
                 UI.atualizarKPIsEDashboards();
                 UI.renderizarModuloFornecedores();
@@ -481,8 +492,9 @@
             });
         },
 
-        alternarFiltroVencidos() {
-            State.filtroVencidos = !State.filtroVencidos;
+        alternarFiltroVencimento(tipo) {
+            // Clicar no mesmo atalho desliga o filtro; clicar em outro troca.
+            State.filtroVencimento = State.filtroVencimento === tipo ? null : tipo;
             UI.mudarAba('locacoes');
             App.aplicarFiltrosELocalSort();
         },
@@ -515,7 +527,7 @@
                 campoTexto.value = '';
             }
 
-            State.filtroVencidos = false;
+            State.filtroVencimento = null;
 
             App.aplicarFiltrosELocalSort();
 
@@ -530,10 +542,17 @@
                 return;
             }
 
-            ['card-contratos-vencidos', 'atalho-vencidos'].forEach((id) => {
+            const atalhosVencimento = [
+                ['card-contratos-vencidos', 'vencidos'],
+                ['atalho-vencidos', 'vencidos'],
+                ['atalho-vence-3', '3dias'],
+                ['atalho-vence-7', '7dias']
+            ];
+
+            atalhosVencimento.forEach(([id, tipo]) => {
                 document.getElementById(id)?.addEventListener(
                     'click',
-                    () => App.alternarFiltroVencidos()
+                    () => App.alternarFiltroVencimento(tipo)
                 );
             });
 

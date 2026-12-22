@@ -338,9 +338,8 @@
             <nav class="quick-status-bar" id="quick-status-bar" aria-label="Atalhos de status">
                 <span class="quick-status-label">Atalhos de contratos</span>
                 <button class="status-pill red" id="atalho-vencidos" type="button" aria-pressed="false" aria-controls="secao-locacoes" title="Mostrar somente equipamentos com contratos vencidos">Vencidos</button>
-                <span class="status-pill orange" role="button" tabindex="0" onclick="typeof AlertasManager !== 'undefined' && AlertasManager.filtrarStatus('hoje')">Vencem hoje</span>
-                <span class="status-pill yellow" role="button" tabindex="0" onclick="typeof AlertasManager !== 'undefined' && AlertasManager.filtrarStatus('breve')">Vencem em breve</span>
-                <span class="status-pill green" role="button" tabindex="0" onclick="typeof AlertasManager !== 'undefined' && AlertasManager.filtrarStatus('renovados')">Renovados este mês</span>
+                <button class="status-pill orange" id="atalho-vence-3" type="button" aria-pressed="false" aria-controls="secao-locacoes" title="Mostrar contratos que vencem nos próximos 3 dias">Vencem em 3 Dias</button>
+                <button class="status-pill yellow" id="atalho-vence-7" type="button" aria-pressed="false" aria-controls="secao-locacoes" title="Mostrar contratos que vencem nos próximos 7 dias">Vencem em 7 Dias</button>
             </nav>
 
             <div id="secao-alertas" class="secao-tabela">

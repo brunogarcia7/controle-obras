@@ -234,20 +234,31 @@
             );
         },
 
-        atualizarFiltroVencidos(ativo) {
-            const titulo = ativo
-                ? 'Remover filtro de contratos vencidos'
-                : 'Mostrar somente equipamentos com contratos vencidos';
+        atualizarFiltroVencimento(tipo) {
+            const vencidosAtivo = tipo === 'vencidos';
 
+            // Card KPI "Contratos vencidos" e atalho "Vencidos" acompanham o filtro de vencidos.
             ['card-contratos-vencidos', 'atalho-vencidos'].forEach((id) => {
                 const botao = obterElemento(id);
                 if (!botao) return;
-                botao.setAttribute('aria-pressed', String(ativo));
-                botao.title = titulo;
+                botao.setAttribute('aria-pressed', String(vencidosAtivo));
+                botao.title = vencidosAtivo
+                    ? 'Remover filtro de contratos vencidos'
+                    : 'Mostrar somente equipamentos com contratos vencidos';
+            });
+
+            // Estado visual dos atalhos por janela de dias.
+            [
+                ['atalho-vence-3', '3dias'],
+                ['atalho-vence-7', '7dias']
+            ].forEach(([id, tipoBotao]) => {
+                const botao = obterElemento(id);
+                if (!botao) return;
+                botao.setAttribute('aria-pressed', String(tipo === tipoBotao));
             });
 
             const legenda = obterElemento('legenda-card-vencidos');
-            if (legenda) legenda.textContent = ativo ? 'Filtro ativo' : 'Ação necessária';
+            if (legenda) legenda.textContent = vencidosAtivo ? 'Filtro ativo' : 'Ação necessária';
         },
 
         fecharSidebarMobile() {
