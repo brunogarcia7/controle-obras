@@ -2418,6 +2418,9 @@ button.kpi-card {
 .conf-form { max-width: 560px; }
 .conf-form .form-group { margin-bottom: 14px; }
 #tabela-conferencia { min-width: 680px !important; }
+/* A tabela de conferência não tem <h3> acima dentro do container,
+   então o cabeçalho sticky deve grudar no topo (top:0), não em 70px. */
+#tabela-conferencia th { top: 0 !important; }
 #conf-status[data-tipo="success"] { background: var(--success-soft); color: var(--success); }
 #conf-status[data-tipo="error"] { background: var(--danger-soft); color: var(--danger); }
 #conf-status[data-tipo="info"] { background: var(--warning-soft); color: var(--text); }
