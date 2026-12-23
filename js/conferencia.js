@@ -140,7 +140,6 @@
         }
 
         const linhas = [];
-        const contratosConferidos = new Set();
 
         for (const grupo of gruposMedicao) {
             if (!grupo.contrato) {
@@ -156,7 +155,6 @@
                 continue;
             }
 
-            contratosConferidos.add(grupo.contrato);
             const regs = porContrato.get(grupo.contrato) || [];
 
             if (regs.length === 0) {
@@ -198,34 +196,19 @@
             });
         }
 
-        // Contratos do sistema (desta obra) que NÃO apareceram na medição.
-        const ausentes = [];
-        for (const [chave, regs] of porContrato.entries()) {
-            if (contratosConferidos.has(chave)) continue;
-            ausentes.push({
-                contrato: chave,
-                status: 'ausente_na_medicao',
-                valorMedicao: null,
-                valorSistema: somarRegistrosDoContrato(regs),
-                diferenca: null,
-                itensSistema: regs.length,
-                mensagem: 'Contrato existe no sistema mas não apareceu na medição.'
-            });
-        }
-
+        // Só interessam os contratos presentes na medição anexada.
+        // Contratos que existem no sistema mas não vieram na nota são ignorados.
         const resumo = {
             ok: linhas.filter((l) => l.status === 'ok' || l.status === 'ok_revisar').length,
             divergentes: linhas.filter((l) => l.status === 'divergente').length,
             naoEncontrados: linhas.filter((l) => l.status === 'nao_encontrado').length,
             semContrato: linhas.filter((l) => l.status === 'sem_contrato').length,
-            ausentes: ausentes.length,
             totalMedicao: Number(linhas.reduce((s, l) => s + (l.valorMedicao || 0), 0).toFixed(2))
         };
 
         return {
             fornecedor: String(leitura?.fornecedor || '').trim(),
             linhas,
-            ausentes,
             resumo,
             avisos: Array.isArray(leitura?.avisos) ? leitura.avisos : []
         };

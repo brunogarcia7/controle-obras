@@ -113,16 +113,19 @@ test('conferir marca contrato não encontrado quando não há registro na obra',
     assert.equal(rel.resumo.naoEncontrados, 2);
 });
 
-test('conferir lista contratos do sistema que não vieram na medição', () => {
+test('contratos do sistema que não vieram na medição são ignorados', () => {
     const registros = [
         { contrato: '020512', valor: 440, obra: 'X', status: 'ativo' },
         { contrato: '99999', valor: 300, obra: 'X', status: 'inativo' }
     ];
     const rel = C.conferir(leituraExemplo, registros);
-    // 20512 confere; 23466 não está no sistema; 99999 está no sistema mas não na nota.
-    assert.equal(rel.ausentes.length, 1);
-    assert.equal(rel.ausentes[0].contrato, '99999');
-    assert.equal(rel.ausentes[0].valorSistema, 300);
+    // Só os contratos da medição aparecem: 20512 (ok) e 23466 (não encontrado).
+    assert.equal(rel.ausentes, undefined);
+    assert.equal(rel.linhas.length, 2);
+    assert.ok(rel.linhas.some((l) => l.contrato === '20512' && l.status === 'ok'));
+    assert.ok(rel.linhas.some((l) => l.contrato === '23466' && l.status === 'nao_encontrado'));
+    // 99999 não deve aparecer em lugar nenhum.
+    assert.ok(!rel.linhas.some((l) => l.contrato === '99999'));
 });
 
 test('vários registros do mesmo contrato somam no sistema', () => {

@@ -189,8 +189,7 @@
         ok_revisar: { cor: 'var(--warning)', rotulo: 'OK (revisar)', icone: '🟡' },
         divergente: { cor: 'var(--warning)', rotulo: 'Divergente', icone: '🟡' },
         nao_encontrado: { cor: 'var(--danger)', rotulo: 'Não encontrado', icone: '🔴' },
-        sem_contrato: { cor: 'var(--danger)', rotulo: 'Sem contrato', icone: '🔴' },
-        ausente_na_medicao: { cor: 'var(--text-light)', rotulo: 'Só no sistema', icone: '⚪' }
+        sem_contrato: { cor: 'var(--danger)', rotulo: 'Sem contrato', icone: '🔴' }
     };
 
     function moeda(v) {
@@ -231,7 +230,6 @@
                         <span class="conf-tag ok">🟢 ${r.ok} OK</span>
                         <span class="conf-tag warn">🟡 ${r.divergentes} divergente(s)</span>
                         <span class="conf-tag danger">🔴 ${r.naoEncontrados + r.semContrato} sem contrato</span>
-                        <span class="conf-tag neutral">⚪ ${r.ausentes} só no sistema</span>
                     </div>
                 </div>
             `;
@@ -240,7 +238,7 @@
         const corpo = el('conf-resultado');
         if (!corpo) return;
 
-        const todas = [...relatorio.linhas, ...relatorio.ausentes];
+        const todas = relatorio.linhas;
         if (todas.length === 0) {
             corpo.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-light);">A IA não identificou contratos neste documento.</td></tr>`;
             return;
