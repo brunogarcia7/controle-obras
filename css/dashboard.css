@@ -2400,8 +2400,24 @@ button.kpi-card {
 }
 
 /* ===== Conferência de Medição ===== */
+.conf-painel {
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+.conf-titulo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 18px;
+    border: none;
+}
 .conf-form { max-width: 560px; }
 .conf-form .form-group { margin-bottom: 14px; }
+#tabela-conferencia { min-width: 680px !important; }
 #conf-status[data-tipo="success"] { background: var(--success-soft); color: var(--success); }
 #conf-status[data-tipo="error"] { background: var(--danger-soft); color: var(--danger); }
 #conf-status[data-tipo="info"] { background: var(--warning-soft); color: var(--text); }

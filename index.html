@@ -211,7 +211,7 @@
         .btn-backup.restore { background: var(--warning); color: #fff; }
         .btn-backup:hover { filter: brightness(1.1); transform: translateY(-1px); }
     </style>
-    <link rel="stylesheet" href="./css/dashboard.css?v=7.0.0-painel.5">
+    <link rel="stylesheet" href="./css/dashboard.css?v=7.0.0-painel.6">
 </head>
 <body class="dashboard-app">
 
@@ -343,8 +343,8 @@
             </nav>
 
             <div id="secao-conferencia" class="secao-tabela">
-                <div class="card-table">
-                    <h3><span class="section-title-icon" aria-hidden="true"></span><span class="section-title-copy"><strong>Conferência de medição</strong><small>Anexe a medição ou nota fiscal e a IA confronta os contratos com o sistema.</small></span></h3>
+                <div class="conf-painel">
+                    <h3 class="conf-titulo"><span class="section-title-icon" aria-hidden="true"></span><span class="section-title-copy"><strong>Conferência de medição</strong><small>Anexe a medição ou nota fiscal e a IA confronta os contratos com o sistema.</small></span></h3>
                     <div class="conf-form">
                         <div class="form-group">
                             <label for="conf-obra">Obra</label>
@@ -361,8 +361,11 @@
                     </div>
 
                     <div id="conf-resumo" style="margin-top:18px;"></div>
+                    <div id="conf-avisos" style="display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--warning-soft);font-size:0.82rem;"></div>
+                </div>
 
-                    <table class="table-modern" id="tabela-conferencia" style="margin-top:14px;">
+                <div class="card-table" style="margin-top:18px;">
+                    <table class="table-modern" id="tabela-conferencia">
                         <thead>
                             <tr>
                                 <th>Contrato</th>
@@ -375,8 +378,6 @@
                         </thead>
                         <tbody id="conf-resultado"></tbody>
                     </table>
-
-                    <div id="conf-avisos" style="display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--warning-soft);font-size:0.82rem;"></div>
                 </div>
             </div>
 
@@ -706,48 +707,48 @@
     </div>
     <!--
         Scripts locais:
-        1. O parâmetro v=7.0.0-painel.5 força o navegador a buscar os arquivos novos.
+        1. O parâmetro v=7.0.0-painel.6 força o navegador a buscar os arquivos novos.
         2. A ordem abaixo é obrigatória.
         3. O atributo defer preserva a ordem e faz o DOMContentLoaded aguardar os módulos.
     -->
-    <script defer src="./js/config.js?v=7.0.0-painel.5"
+    <script defer src="./js/config.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar config.js')"></script>
 
-    <script defer src="./js/utils.js?v=7.0.0-painel.5"
+    <script defer src="./js/utils.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar utils.js')"></script>
 
-    <script defer src="./js/database.js?v=7.0.0-painel.5"
+    <script defer src="./js/database.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar database.js')"></script>
 
-    <script defer src="./js/storage.js?v=7.0.0-painel.5"
+    <script defer src="./js/storage.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar storage.js')"></script>
 
-    <script defer src="./js/responsaveis.js?v=7.0.0-painel.5"
+    <script defer src="./js/responsaveis.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar responsaveis.js')"></script>
 
-    <script defer src="./js/notificationService.js?v=7.0.0-painel.5"
+    <script defer src="./js/notificationService.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar notificationService.js')"></script>
 
-    <script defer src="./js/alertas.js?v=7.0.0-painel.5"
+    <script defer src="./js/alertas.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar alertas.js')"></script>
 
-    <script defer src="./js/ui.js?v=7.0.0-painel.5"
+    <script defer src="./js/ui.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar ui.js')"></script>
 
-    <script defer src="./js/equipamentos.js?v=7.0.0-painel.5"
+    <script defer src="./js/equipamentos.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar equipamentos.js')"></script>
 
-    <script defer src="./js/exportacao.js?v=7.0.0-painel.5"
+    <script defer src="./js/exportacao.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar exportacao.js')"></script>
 
-    <script defer src="./js/conferencia.js?v=7.0.0-painel.5"
+    <script defer src="./js/conferencia.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar conferencia.js')"></script>
 
-    <script defer src="./js/conferencia-ui.js?v=7.0.0-painel.5"
+    <script defer src="./js/conferencia-ui.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar conferencia-ui.js')"></script>
 
     <!-- app.js deve permanecer por último -->
-    <script defer src="./js/app.js?v=7.0.0-painel.5"
+    <script defer src="./js/app.js?v=7.0.0-painel.6"
             onerror="console.error('[BOOT] Falha ao carregar app.js')"></script>
 
     <!-- Diagnóstico de inicialização -->
