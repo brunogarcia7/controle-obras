@@ -67,6 +67,7 @@
                 grupos.set(chave, {
                     contrato: chave,
                     total: 0,
+                    unidades: 0,
                     itens: [],
                     temValorIlegivel: false
                 });
@@ -100,8 +101,12 @@
             } else {
                 grupo.total += valor;
             }
+            const qtd = Number.parseInt(item?.quantidade, 10);
+            const quantidade = Number.isFinite(qtd) && qtd > 0 ? qtd : 1;
+            grupo.unidades += quantidade;
             grupo.itens.push({
                 equipamento: descricao,
+                quantidade,
                 valor: valor === null ? 0 : valor
             });
         }
@@ -115,6 +120,25 @@
             const valor = moeda(reg?.valor);
             return soma + (valor === null ? 0 : valor);
         }, 0);
+    }
+
+    // Soma as quantidades (unidades) dos registros do sistema para um contrato.
+    function somarQuantidadesDoContrato(registros) {
+        return registros.reduce((soma, reg) => {
+            const qtd = Number.parseInt(reg?.quantidade, 10);
+            return soma + (Number.isFinite(qtd) && qtd > 0 ? qtd : 1);
+        }, 0);
+    }
+
+    // Monta um texto curto com os nomes dos equipamentos de um grupo da medição,
+    // ignorando acessórios de valor zero quando houver itens com valor, para não poluir.
+    function resumirEquipamentos(itens) {
+        const nomes = (Array.isArray(itens) ? itens : [])
+            .map((i) => String(i?.equipamento || '').trim())
+            .filter(Boolean);
+        if (nomes.length === 0) return '—';
+        const unicos = [...new Set(nomes)];
+        return unicos.join('; ');
     }
 
     // Compara a medição (leitura da IA) com os registros do sistema de UMA obra.
@@ -146,6 +170,9 @@
                 linhas.push({
                     contrato: '(sem número)',
                     status: 'sem_contrato',
+                    equipamentos: resumirEquipamentos(grupo.itens),
+                    qtdMedicao: grupo.unidades,
+                    qtdSistema: null,
                     valorMedicao: grupo.total,
                     valorSistema: null,
                     diferenca: null,
@@ -161,6 +188,9 @@
                 linhas.push({
                     contrato: grupo.contrato,
                     status: 'nao_encontrado',
+                    equipamentos: resumirEquipamentos(grupo.itens),
+                    qtdMedicao: grupo.unidades,
+                    qtdSistema: null,
                     valorMedicao: grupo.total,
                     valorSistema: null,
                     diferenca: null,
@@ -187,6 +217,9 @@
             linhas.push({
                 contrato: grupo.contrato,
                 status,
+                equipamentos: resumirEquipamentos(grupo.itens),
+                qtdMedicao: grupo.unidades,
+                qtdSistema: somarQuantidadesDoContrato(regs),
                 valorMedicao: grupo.total,
                 valorSistema,
                 diferenca,
@@ -228,6 +261,8 @@
         extrairContratoDeCabecalho,
         agruparMedicaoPorContrato,
         somarRegistrosDoContrato,
+        somarQuantidadesDoContrato,
+        resumirEquipamentos,
         conferir,
         formatarMoeda,
         TOLERANCIA_PADRAO

@@ -128,6 +128,29 @@ test('contratos do sistema que não vieram na medição são ignorados', () => {
     assert.ok(!rel.linhas.some((l) => l.contrato === '99999'));
 });
 
+test('relatório traz quantidade da medição, do sistema e lista de equipamentos', () => {
+    const leitura = { itens: [
+        { equipamento: 'CONTRATO N°020512', valor: '0,00' },
+        { equipamento: 'VIBRADOR A', quantidade: 2, valor: '220,00' },
+        { equipamento: 'VIBRADOR B', quantidade: 1, valor: '220,00' }
+    ] };
+    const registros = [
+        { contrato: '20512', quantidade: 2, valor: 220, obra: 'X', status: 'ativo' },
+        { contrato: '020512/A', quantidade: 3, valor: 220, obra: 'X', status: 'ativo' }
+    ];
+    const rel = C.conferir(leitura, registros);
+    const l = rel.linhas.find((x) => x.contrato === '20512');
+    assert.equal(l.qtdMedicao, 3);           // 2 + 1
+    assert.equal(l.qtdSistema, 5);           // 2 + 3
+    assert.match(l.equipamentos, /VIBRADOR A/);
+    assert.match(l.equipamentos, /VIBRADOR B/);
+});
+
+test('quantidade usa 1 quando ausente e soma registros do sistema', () => {
+    assert.equal(C.somarQuantidadesDoContrato([{ quantidade: 2 }, { quantidade: null }, {}]), 4);
+    assert.equal(C.resumirEquipamentos([{ equipamento: 'A' }, { equipamento: 'A' }, { equipamento: 'B' }]), 'A; B');
+});
+
 test('vários registros do mesmo contrato somam no sistema', () => {
     const registros = [
         { contrato: '20512', valor: 220, obra: 'X', status: 'ativo' },

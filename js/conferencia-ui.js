@@ -203,12 +203,24 @@
             .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     }
 
+    function qtd(v) {
+        return (v === null || v === undefined) ? '--' : String(v);
+    }
+
     function linhaHtml(l) {
         const c = CORES[l.status] || CORES.sem_contrato;
+        // Destaca a quantidade quando medição e sistema divergem (ambos conhecidos).
+        const qtdDiverge = l.qtdSistema !== null && l.qtdSistema !== undefined &&
+            l.qtdMedicao !== null && l.qtdMedicao !== undefined &&
+            Number(l.qtdMedicao) !== Number(l.qtdSistema);
+        const corQtd = qtdDiverge ? 'color:var(--warning);font-weight:700;' : '';
         return `
             <tr>
                 <td><strong>${esc(l.contrato)}</strong></td>
                 <td><span style="color:${c.cor};font-weight:700;">${c.icone} ${c.rotulo}</span></td>
+                <td style="font-size:0.8rem;">${esc(l.equipamentos || '—')}</td>
+                <td style="text-align:center;${corQtd}">${qtd(l.qtdMedicao)}</td>
+                <td style="text-align:center;${corQtd}">${qtd(l.qtdSistema)}</td>
                 <td style="text-align:right;">${moeda(l.valorMedicao)}</td>
                 <td style="text-align:right;">${moeda(l.valorSistema)}</td>
                 <td style="text-align:right;">${l.diferenca === null ? '--' : moeda(l.diferenca)}</td>
@@ -240,7 +252,7 @@
 
         const todas = relatorio.linhas;
         if (todas.length === 0) {
-            corpo.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-light);">A IA não identificou contratos neste documento.</td></tr>`;
+            corpo.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-light);">A IA não identificou contratos neste documento.</td></tr>`;
             return;
         }
         corpo.innerHTML = todas.map(linhaHtml).join('');

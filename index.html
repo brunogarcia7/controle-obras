@@ -211,7 +211,7 @@
         .btn-backup.restore { background: var(--warning); color: #fff; }
         .btn-backup:hover { filter: brightness(1.1); transform: translateY(-1px); }
     </style>
-    <link rel="stylesheet" href="./css/dashboard.css?v=7.0.0-painel.7">
+    <link rel="stylesheet" href="./css/dashboard.css?v=7.0.0-painel.8">
 </head>
 <body class="dashboard-app">
 
@@ -370,6 +370,9 @@
                             <tr>
                                 <th>Contrato</th>
                                 <th>Situação</th>
+                                <th>Equipamentos</th>
+                                <th style="text-align:center;">Qtd medição</th>
+                                <th style="text-align:center;">Qtd sistema</th>
                                 <th style="text-align:right;">Valor medição</th>
                                 <th style="text-align:right;">Valor sistema</th>
                                 <th style="text-align:right;">Diferença</th>
@@ -707,48 +710,48 @@
     </div>
     <!--
         Scripts locais:
-        1. O parâmetro v=7.0.0-painel.7 força o navegador a buscar os arquivos novos.
+        1. O parâmetro v=7.0.0-painel.8 força o navegador a buscar os arquivos novos.
         2. A ordem abaixo é obrigatória.
         3. O atributo defer preserva a ordem e faz o DOMContentLoaded aguardar os módulos.
     -->
-    <script defer src="./js/config.js?v=7.0.0-painel.7"
+    <script defer src="./js/config.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar config.js')"></script>
 
-    <script defer src="./js/utils.js?v=7.0.0-painel.7"
+    <script defer src="./js/utils.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar utils.js')"></script>
 
-    <script defer src="./js/database.js?v=7.0.0-painel.7"
+    <script defer src="./js/database.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar database.js')"></script>
 
-    <script defer src="./js/storage.js?v=7.0.0-painel.7"
+    <script defer src="./js/storage.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar storage.js')"></script>
 
-    <script defer src="./js/responsaveis.js?v=7.0.0-painel.7"
+    <script defer src="./js/responsaveis.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar responsaveis.js')"></script>
 
-    <script defer src="./js/notificationService.js?v=7.0.0-painel.7"
+    <script defer src="./js/notificationService.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar notificationService.js')"></script>
 
-    <script defer src="./js/alertas.js?v=7.0.0-painel.7"
+    <script defer src="./js/alertas.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar alertas.js')"></script>
 
-    <script defer src="./js/ui.js?v=7.0.0-painel.7"
+    <script defer src="./js/ui.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar ui.js')"></script>
 
-    <script defer src="./js/equipamentos.js?v=7.0.0-painel.7"
+    <script defer src="./js/equipamentos.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar equipamentos.js')"></script>
 
-    <script defer src="./js/exportacao.js?v=7.0.0-painel.7"
+    <script defer src="./js/exportacao.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar exportacao.js')"></script>
 
-    <script defer src="./js/conferencia.js?v=7.0.0-painel.7"
+    <script defer src="./js/conferencia.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar conferencia.js')"></script>
 
-    <script defer src="./js/conferencia-ui.js?v=7.0.0-painel.7"
+    <script defer src="./js/conferencia-ui.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar conferencia-ui.js')"></script>
 
     <!-- app.js deve permanecer por último -->
-    <script defer src="./js/app.js?v=7.0.0-painel.7"
+    <script defer src="./js/app.js?v=7.0.0-painel.8"
             onerror="console.error('[BOOT] Falha ao carregar app.js')"></script>
 
     <!-- Diagnóstico de inicialização -->
