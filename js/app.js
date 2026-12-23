@@ -175,7 +175,7 @@
 
                 const abasValidas = [
                     'locacoes', 'compras', 'fornecedores',
-                    'historico', 'excluidos', 'sistema'
+                    'historico', 'excluidos', 'sistema', 'conferencia'
                 ];
                 const abaSalva =
                     localStorage.getItem(

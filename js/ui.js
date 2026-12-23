@@ -377,6 +377,9 @@
             if (abaSegura === 'alertas' && window.AlertasManager) {
                 window.AlertasManager.renderizarTela();
             }
+            if (abaSegura === 'conferencia' && window.ConferenciaUI) {
+                window.ConferenciaUI.popularObras();
+            }
         },
 
         aplicarEstiloColunas() {

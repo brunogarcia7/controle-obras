@@ -2398,3 +2398,23 @@ button.kpi-card {
         background: var(--surface) !important;
     }
 }
+
+/* ===== Conferência de Medição ===== */
+.conf-form { max-width: 560px; }
+.conf-form .form-group { margin-bottom: 14px; }
+#conf-status[data-tipo="success"] { background: var(--success-soft); color: var(--success); }
+#conf-status[data-tipo="error"] { background: var(--danger-soft); color: var(--danger); }
+#conf-status[data-tipo="info"] { background: var(--warning-soft); color: var(--text); }
+.conf-resumo-box {
+    display: flex; flex-wrap: wrap; gap: 10px 24px;
+    padding: 14px 18px; border-radius: 12px;
+    background: var(--surface-2, rgba(0,0,0,0.03));
+    font-size: 0.88rem; align-items: center;
+}
+.conf-tags { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; margin-top: 4px; }
+.conf-tag { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+.conf-tag.ok { background: var(--success-soft); color: var(--success); }
+.conf-tag.warn { background: var(--warning-soft); color: var(--warning); }
+.conf-tag.danger { background: var(--danger-soft); color: var(--danger); }
+.conf-tag.neutral { background: rgba(120,120,120,0.12); color: var(--text-light); }
+#conf-avisos ul { margin: 6px 0 0; padding-left: 20px; }
