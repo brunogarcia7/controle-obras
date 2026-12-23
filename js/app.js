@@ -173,12 +173,19 @@
 
                 App.carregarFiltrosSelect();
 
+                const abasValidas = [
+                    'locacoes', 'compras', 'fornecedores',
+                    'historico', 'excluidos', 'sistema'
+                ];
                 const abaSalva =
                     localStorage.getItem(
                         'controle_aba'
                     ) || 'locacoes';
+                const abaInicial = abasValidas.includes(abaSalva)
+                    ? abaSalva
+                    : 'locacoes';
 
-                UI.mudarAba(abaSalva);
+                UI.mudarAba(abaInicial);
                 App.aplicarFiltrosELocalSort();
 
                 if (

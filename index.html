@@ -211,7 +211,7 @@
         .btn-backup.restore { background: var(--warning); color: #fff; }
         .btn-backup:hover { filter: brightness(1.1); transform: translateY(-1px); }
     </style>
-    <link rel="stylesheet" href="./css/dashboard.css?v=7.0.0-painel.2">
+    <link rel="stylesheet" href="./css/dashboard.css?v=7.0.0-painel.3">
 </head>
 <body class="dashboard-app">
 
@@ -234,7 +234,6 @@
 
             <div class="sidebar-nav-label">Operação</div>
             <div class="menu-item active" id="menu-locacoes" data-tooltip="Locações Ativas" role="button" tabindex="0" onclick="UI.mudarAba('locacoes')"><span class="icon" aria-hidden="true">📄</span><span class="text-hide">Locações Ativas</span></div>
-            <div class="menu-item" id="menu-alertas" data-tooltip="Alertas de Contratos" role="button" tabindex="0" onclick="UI.mudarAba('alertas')"><span class="icon" aria-hidden="true">⚠️</span><span class="text-hide">Alertas de Contratos</span><span id="badge-alertas" class="badge-red" style="display:none;">0</span></div>
             <div class="menu-item" id="menu-compras" data-tooltip="Patrimônio Próprio" role="button" tabindex="0" onclick="UI.mudarAba('compras')"><span class="icon" aria-hidden="true">🛒</span><span class="text-hide">Patrimônio Próprio</span></div>
             <div class="menu-item" id="menu-fornecedores" data-tooltip="Fornecedores" role="button" tabindex="0" onclick="UI.mudarAba('fornecedores')"><span class="icon" aria-hidden="true">🏢</span><span class="text-hide">Fornecedores</span></div>
 
@@ -327,7 +326,7 @@
                             <article class="kpi-card" data-tone="success"><div class="kpi-head"><span class="kpi-title">Itens ativos</span><span class="kpi-icon" aria-hidden="true"></span></div><span class="kpi-value" id="kpi-ativos">0</span><span class="kpi-footnote">Em operação</span></article>
                             <article class="kpi-card" data-tone="neutral"><div class="kpi-head"><span class="kpi-title">Equip. devolvidos</span><span class="kpi-icon" aria-hidden="true"></span></div><span class="kpi-value" id="kpi-arquivados">0</span><span class="kpi-footnote">Histórico concluído</span></article>
                             <article class="kpi-card" data-tone="warning"><div class="kpi-head"><span class="kpi-title">Contratos ativos</span><span class="kpi-icon" aria-hidden="true"></span></div><span class="kpi-value" id="kpi-contratos">0</span><span class="kpi-footnote">Com vigência ativa</span></article>
-                            <article class="kpi-card" data-tone="orange" data-clickable="true" role="button" tabindex="0" onclick="UI.mudarAba('alertas')"><div class="kpi-head"><span class="kpi-title">Contratos a vencer</span><span class="kpi-icon" aria-hidden="true"></span></div><span class="kpi-value" id="dash-card-vencer">0</span><span class="kpi-footnote">Próximos 7 dias</span></article>
+                            <article class="kpi-card" data-tone="orange"><div class="kpi-head"><span class="kpi-title">Contratos a vencer</span><span class="kpi-icon" aria-hidden="true"></span></div><span class="kpi-value" id="dash-card-vencer">0</span><span class="kpi-footnote">Próximos 7 dias</span></article>
                             <button class="kpi-card" id="card-contratos-vencidos" type="button" data-tone="danger" data-clickable="true" aria-pressed="false" aria-controls="secao-locacoes" title="Mostrar somente equipamentos com contratos vencidos"><span class="kpi-head"><span class="kpi-title">Contratos vencidos</span><span class="kpi-icon" aria-hidden="true"></span></span><span class="kpi-value" id="dash-card-vencidos">0</span><span class="kpi-footnote" id="legenda-card-vencidos">Ação necessária</span></button>
                             <article class="kpi-card" data-tone="indigo"><div class="kpi-head"><span class="kpi-title">Fornecedores ativos</span><span class="kpi-icon" aria-hidden="true"></span></div><span class="kpi-value" id="kpi-fornecedores">0</span><span class="kpi-footnote">Com itens ativos</span></article>
                         </div>
@@ -341,32 +340,6 @@
                 <button class="status-pill orange" id="atalho-vence-3" type="button" aria-pressed="false" aria-controls="secao-locacoes" title="Mostrar contratos que vencem nos próximos 3 dias">Vencem em 3 Dias</button>
                 <button class="status-pill yellow" id="atalho-vence-7" type="button" aria-pressed="false" aria-controls="secao-locacoes" title="Mostrar contratos que vencem nos próximos 7 dias">Vencem em 7 Dias</button>
             </nav>
-
-            <div id="secao-alertas" class="secao-tabela">
-                <div class="card-table">
-                    <h3><span class="section-title-icon" aria-hidden="true"></span><span class="section-title-copy"><strong>Alertas e vencimentos</strong><small>Acompanhe prazos, responsáveis e notificações de contratos.</small></span></h3>
-                    <div class="tabs-alertas" style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
-                         <button class="active" id="tab-btn-proximos" onclick="typeof AlertasManager !== 'undefined' && AlertasManager.mudarAbaAlerta('proximos')">Próximos do Vencimento</button>
-                         <button id="tab-btn-vencidos" onclick="typeof AlertasManager !== 'undefined' && AlertasManager.mudarAbaAlerta('vencidos')">Contratos Vencidos</button>
-                         <button id="tab-btn-responsaveis" onclick="typeof AlertasManager !== 'undefined' && AlertasManager.abrirConfigResponsavel()">Configurar Responsáveis</button>
-                         <button id="tab-btn-historico" onclick="typeof AlertasManager !== 'undefined' && AlertasManager.mudarAbaAlerta('historico')">Central de Notificações</button>
-                    </div>
-                    <div id="loader-alertas" class="loader" style="display:none;"></div>
-                    <table class="table-modern" id="tabela-alertas">
-                        <thead>
-                            <tr>
-                                <th>Equipamento / Contrato</th>
-                                <th>Obra / Fornecedor</th>
-                                <th>Data Vencimento</th>
-                                <th>Dias Restantes</th>
-                                <th>Última Notificação</th>
-                                <th class="col-acoes">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="body-alertas"></tbody>
-                    </table>
-                </div>
-            </div>
 
             <div id="secao-locacoes" class="secao-tabela animate-show">
                 <div class="card-table">
@@ -694,42 +667,42 @@
     </div>
     <!--
         Scripts locais:
-        1. O parâmetro v=7.0.0-painel.2 força o navegador a buscar os arquivos novos.
+        1. O parâmetro v=7.0.0-painel.3 força o navegador a buscar os arquivos novos.
         2. A ordem abaixo é obrigatória.
         3. O atributo defer preserva a ordem e faz o DOMContentLoaded aguardar os módulos.
     -->
-    <script defer src="./js/config.js?v=7.0.0-painel.2"
+    <script defer src="./js/config.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar config.js')"></script>
 
-    <script defer src="./js/utils.js?v=7.0.0-painel.2"
+    <script defer src="./js/utils.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar utils.js')"></script>
 
-    <script defer src="./js/database.js?v=7.0.0-painel.2"
+    <script defer src="./js/database.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar database.js')"></script>
 
-    <script defer src="./js/storage.js?v=7.0.0-painel.2"
+    <script defer src="./js/storage.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar storage.js')"></script>
 
-    <script defer src="./js/responsaveis.js?v=7.0.0-painel.2"
+    <script defer src="./js/responsaveis.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar responsaveis.js')"></script>
 
-    <script defer src="./js/notificationService.js?v=7.0.0-painel.2"
+    <script defer src="./js/notificationService.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar notificationService.js')"></script>
 
-    <script defer src="./js/alertas.js?v=7.0.0-painel.2"
+    <script defer src="./js/alertas.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar alertas.js')"></script>
 
-    <script defer src="./js/ui.js?v=7.0.0-painel.2"
+    <script defer src="./js/ui.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar ui.js')"></script>
 
-    <script defer src="./js/equipamentos.js?v=7.0.0-painel.2"
+    <script defer src="./js/equipamentos.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar equipamentos.js')"></script>
 
-    <script defer src="./js/exportacao.js?v=7.0.0-painel.2"
+    <script defer src="./js/exportacao.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar exportacao.js')"></script>
 
     <!-- app.js deve permanecer por último -->
-    <script defer src="./js/app.js?v=7.0.0-painel.2"
+    <script defer src="./js/app.js?v=7.0.0-painel.3"
             onerror="console.error('[BOOT] Falha ao carregar app.js')"></script>
 
     <!-- Diagnóstico de inicialização -->
